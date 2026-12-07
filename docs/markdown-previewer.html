@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Markdown & LaTeX Editor</title>
+    <title>Markdown, Jira Wiki & LaTeX Editor</title>
     <link
     href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABmJLR0QA/wD/AP+gvaeTAAABnklEQVQ4jY2TvUtjURDFf3M1Xy6yYKU26vonRNBo3tqIoha6WKyV21qk8G8QBLET7bZRcMEsKBaCxkqMMT7dKq34EVi23jbRvNnC96J5ubKe7t4558zMvTNCCKoIeYYxTAA9/vUDhhwpiiLoa740iAukUDaAZNjYxy+UjDi4TQZaYB5lC4i9IQ5QAb5JmmzdwM98CkT/I34xUUbFwTWqiF92FMDzYH0vTr7U2qD4fhjjyI0ExxjCpipiKDDyumdPYfVHgpWdRF1887uF5e0Ee2cNBQ5QJGWA8XB98ajy8YNy98cAsJ+PMjX02NyIx4RB6LU1+cWpcnD+nPHkOsJY0mIAPQZt/NcA00OPHLkRSrctfOqq0Ra30tQAZVukvU3p7FDWdhPMOlUbBZSywSNnj8KsUyVfamUs+WQnCMcGhwvg0haf+1ylnP1LLGIpX7liBNeIoChL/oRhBBZnKk38/m6PycH6Q1YwZETQl1E+5yuw/c5RXpA0PwFMvZ00WZRR4PpNqXKF4ARiwttIsM5FUtQYR+jzhfcYcgxzGV7nf+vtg1qvRt6KAAAAAElFTkSuQmCC"
     rel="icon" type="image/x-icon" />
@@ -258,6 +258,17 @@
             color: var(--blockquote-fg); padding: 3px 12px; margin: 5px 0;
         }
         #preview blockquote p { margin-top: 5px; margin-bottom: 5px; }
+        #preview .jira-panel {
+            margin: 16px 0; padding: 10px 12px; border: 1px solid var(--preview-border);
+            border-left-width: 5px; border-radius: 4px; background: var(--blockquote-bg);
+        }
+        #preview .jira-panel-title { display: block; font-weight: bold; margin-bottom: 6px; }
+        #preview .jira-panel-info { border-left-color: #0969da; background: color-mix(in srgb, #0969da 8%, var(--preview-bg)); }
+        #preview .jira-panel-note { border-left-color: #9a6700; background: color-mix(in srgb, #9a6700 8%, var(--preview-bg)); }
+        #preview .jira-panel-warning { border-left-color: #cf222e; background: color-mix(in srgb, #cf222e 8%, var(--preview-bg)); }
+        #preview .jira-panel-tip { border-left-color: #1a7f37; background: color-mix(in srgb, #1a7f37 8%, var(--preview-bg)); }
+        #preview .jira-color { font-weight: inherit; }
+        #preview .jira-inline-code { white-space: nowrap; }
         #preview [data-source-line] { cursor: pointer; }
         #preview [data-source-line]:hover { outline: 1px dashed var(--accent); outline-offset: 3px; }
         #preview .mermaid { overflow-x: auto; text-align: center; }
@@ -336,6 +347,60 @@
         #preview.appearance-justify h4 + p, #preview.appearance-justify h5 + p, #preview.appearance-justify h6 + p,
         #preview.appearance-justify blockquote p, #preview.appearance-justify li p, #preview.appearance-justify dd {
             text-indent: 0;
+        }
+        #preview.news-article-mode {
+            background: #f7f5ef;
+            color: #171717;
+        }
+        #preview.news-article-mode .news-article {
+            max-width: 760px;
+            min-height: 100%;
+            margin: 0 auto;
+            padding: 48px 56px 64px;
+            box-sizing: border-box;
+            background: #fff;
+            color: #171717;
+            border-inline: 1px solid #e3dfd5;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+        }
+        #preview.news-article-mode .news-article > h1 {
+            max-width: 680px;
+            margin: 0 0 18px;
+            padding-bottom: 18px;
+            border-bottom: 3px solid #171717;
+            color: #111;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: clamp(2.25rem, 5vw, 4rem);
+            line-height: 0.98;
+            letter-spacing: -0.035em;
+        }
+        #preview.news-article-mode .news-article > h1 + p {
+            margin: 22px 0 26px;
+            color: #343434;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 1.25rem;
+            line-height: 1.45;
+            font-weight: 600;
+        }
+        #preview.news-article-mode .news-article > p {
+            color: #292929;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 1.08rem;
+            line-height: 1.72;
+        }
+        #preview.news-article-mode .news-article > h2,
+        #preview.news-article-mode .news-article > h3 {
+            color: #171717;
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+        #preview.news-article-mode .news-article > blockquote {
+            border-left: 4px solid #b22222;
+            background: #faf7f2;
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+        #news-article-btn.active {
+            background: var(--accent);
+            color: #fff;
         }
 
         /* --- Settings dialog --- */
@@ -628,6 +693,7 @@
             .appearance-field-wide { grid-column: auto; }
             .appearance-toggles { grid-template-columns: 1fr; }
             #preview .latex-document { min-height: 0; padding: 28px 20px !important; }
+            #preview.news-article-mode .news-article { padding: 32px 24px 48px; border-inline: none; }
             /* Hamburger: collapse toolbar into wrap */
         }
 
@@ -724,8 +790,8 @@
 
     <div class="toolbar" role="toolbar" aria-label="Editor toolbar">
         <div class="toolbar-group" role="group" aria-label="File actions">
-            <button id="open-btn" class="icon-button" title="Open Markdown or LaTeX files (Ctrl+O)" aria-label="Open Markdown or LaTeX files"><i data-lucide="folder-open"></i></button>
-            <input type="file" id="open-file-input" accept=".md,.markdown,.txt,.tex,.latex" multiple hidden tabindex="-1">
+            <button id="open-btn" class="icon-button" title="Open Markdown, Jira Wiki, or LaTeX files (Ctrl+O)" aria-label="Open Markdown, Jira Wiki, or LaTeX files"><i data-lucide="folder-open"></i></button>
+            <input type="file" id="open-file-input" accept=".md,.markdown,.txt,.jira,.jwiki,.wiki,.tex,.latex" multiple hidden tabindex="-1">
             <input id="filename-input" type="text" value="document.md"
                 title="Edit filename; clear it to derive the name from the first heading" aria-label="Filename" readonly>
             <button id="save-btn" class="icon-button" title="Save to workspace (Ctrl+S)" aria-label="Save to workspace"><i data-lucide="save"></i></button>
@@ -739,6 +805,7 @@
         </div>
         <div class="toolbar-group" role="group" aria-label="View actions">
             <button id="zen-btn" class="icon-button" title="Toggle zen mode" aria-label="Toggle zen mode"><i data-lucide="expand"></i></button>
+            <button id="news-article-btn" class="icon-button" title="Render as news article" aria-label="Render as news article" aria-pressed="false"><i data-lucide="newspaper"></i></button>
             <button id="toc-toggle" class="icon-button" title="Toggle table of contents" aria-label="Toggle Table of Contents"
                 aria-controls="toc-panel" aria-expanded="false"><i data-lucide="list-tree"></i></button>
             <button id="diagnostics-btn" class="icon-button" title="Review document diagnostics" aria-label="Review document diagnostics">
@@ -900,6 +967,7 @@
             <button class="template-option" type="button" data-template="notes"><i data-lucide="notebook-pen"></i><span><strong>Notes</strong><small>Dated notes and action items</small></span></button>
             <button class="template-option" type="button" data-template="report"><i data-lucide="clipboard-list"></i><span><strong>Report</strong><small>Summary, findings, and recommendations</small></span></button>
             <button class="template-option" type="button" data-template="diagram"><i data-lucide="workflow"></i><span><strong>Diagram</strong><small>Mermaid flowchart starter</small></span></button>
+            <button class="template-option" type="button" data-template="jira"><i data-lucide="notebook-tabs"></i><span><strong>Jira wiki</strong><small>Jira markup, tables, and panels</small></span></button>
             <button class="template-option" type="button" data-template="latex"><i data-lucide="sigma"></i><span><strong>LaTeX article</strong><small>Title, section, and equation</small></span></button>
             <button class="template-option" type="button" data-template="academic-paper"><i data-lucide="graduation-cap"></i><span><strong>Academic paper</strong><small>Abstract, research sections, and references</small></span></button>
         </div>
@@ -1001,7 +1069,7 @@
     <div class="document-bar">
         <div id="document-tabs" role="tablist" aria-label="Open documents"></div>
         <button id="new-document-btn" title="New document (Ctrl+N)" aria-label="New document"><i data-lucide="plus"></i></button>
-        <span class="app-version" aria-label="Application version">v2.1.0</span>
+        <span class="app-version" aria-label="Application version">v2.2.0</span>
         <div id="layout-switcher" class="layout-switcher" role="group" aria-label="Workspace layout">
             <button type="button" data-layout="editor" aria-pressed="false">Editor</button>
             <button type="button" data-layout="split" aria-pressed="true">Split</button>
@@ -1023,13 +1091,13 @@
         <section id="preview" aria-label="Markdown preview"></section>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.56.0/min/vs/loader.js"
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/loader.js"
         onerror="showStartupError('Unable to load the editor. Check your connection and reload.')"></script>
     <script>
     if (!globalThis.require) {
         showStartupError('Unable to start the editor. Check your connection and reload.');
     } else {
-    require.config({ paths: { vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.56.0/min/vs' } });
+    require.config({ paths: { vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs' } });
     require(['vs/editor/editor.main'], async function () {
         const missingDependency = [
             ['Markdown parser', globalThis.marked],
@@ -1087,6 +1155,7 @@
         const openFileInput = document.getElementById('open-file-input');
         const zenBtn = document.getElementById('zen-btn');
         const zenExitBtn = document.getElementById('zen-exit-btn');
+        const newsArticleBtn = document.getElementById('news-article-btn');
         const tocPanel = document.getElementById('toc-panel');
         const tocToggle = document.getElementById('toc-toggle');
         const tocList = document.getElementById('toc-list');
@@ -1139,6 +1208,7 @@
         let pendingCloseDocumentId = null;
         let isSwitchingDocument = false;
         let renderGeneration = 0;
+        let newsArticleMode = false;
         let diagnostics = [];
         let latexAssetUrls = [];
         let scrollSyncSource = null;
@@ -1218,6 +1288,10 @@
             diagram: {
                 name: 'diagram.md',
                 content: '# System diagram\n\n```mermaid\nflowchart LR\n    Input[Input] --> Process[Process]\n    Process --> Output[Output]\n```\n'
+            },
+            jira: {
+                name: 'jira-wiki.jira',
+                content: 'h1. Jira wiki preview\n\nh2. Formatting\n\n*Bold text*, _italic text_, {{monospace}}, -deleted text-, +underlined text+\n\nh2. Lists\n\n* First item\n** Nested item\n# Ordered item\n\nh2. Table\n\n||Name||Status||\n|Project|In progress|\n\n{info:title=Tip}\nJira wiki markup is rendered safely.\n{info}\n'
             },
             latex: {
                 name: 'article.tex',
@@ -1702,6 +1776,28 @@
             ]
         });
 
+        monaco.languages.register({ id: 'jira', extensions: ['.jira', '.jwiki', '.wiki'], aliases: ['Jira Wiki', 'Jira'] });
+        monaco.languages.setMonarchTokensProvider('jira', {
+            tokenizer: {
+                root: [
+                    [/^h[1-6]\./, 'type.identifier'],
+                    [/\{(?:code|noformat|quote|panel|note|tip|warning|info)(?=[}:])/i, 'keyword'],
+                    [/\{(?:code|noformat|quote|panel|note|tip|warning|info)\}/i, 'keyword'],
+                    [/\{\{.*?\}\}/, 'string'],
+                    [/\|\|[^|]*\|\|/, 'strong'],
+                    [/\[[^\]]+\]/, 'tag'],
+                    [/[*_+\-\^~]/, 'operator']
+                ]
+            }
+        });
+        monaco.languages.setLanguageConfiguration('jira', {
+            brackets: [['{', '}'], ['[', ']']],
+            autoClosingPairs: [
+                { open: '{', close: '}' }, { open: '[', close: ']' },
+                { open: '{{', close: '}}' }, { open: '*', close: '*' }
+            ]
+        });
+
         function latexThemeRules(palette) {
             return [
                 { token: 'comment.latex', foreground: palette.comment, fontStyle: 'italic' },
@@ -1759,7 +1855,9 @@
 
         const editor = monaco.editor.create(editorContainer, {
             value: getActiveDocument().content,
-            language: /\.(?:tex|latex)$/i.test(getActiveDocument().name) ? 'latex' : 'markdown',
+            language: /\.(?:tex|latex)$/i.test(getActiveDocument().name)
+                ? 'latex'
+                : (isJiraDocument() ? 'jira' : 'markdown'),
             automaticLayout: true,
             wordWrap: 'on'
         });
@@ -1771,13 +1869,22 @@
             return /\.(?:tex|latex)$/i.test(document.name);
         }
 
+        function isJiraDocument(document = getActiveDocument()) {
+            return /\.(?:jira|jwiki|wiki)$/i.test(document.name);
+        }
+
         function updateActiveDocumentType() {
             const latex = isLatexDocument();
-            monaco.editor.setModelLanguage(editor.getModel(), latex ? 'latex' : 'markdown');
-            editorContainer.setAttribute('aria-label', latex ? 'LaTeX input' : 'Markdown input');
-            preview.setAttribute('aria-label', latex ? 'LaTeX preview' : 'Markdown preview');
-            profileSelect.disabled = latex;
-            profileSelect.title = latex ? 'Markdown parsing profiles do not apply to LaTeX documents' : 'Choose Markdown parsing profile';
+            const jira = isJiraDocument();
+            monaco.editor.setModelLanguage(editor.getModel(), latex ? 'latex' : (jira ? 'jira' : 'markdown'));
+            editorContainer.setAttribute('aria-label', latex ? 'LaTeX input' : (jira ? 'Jira wiki input' : 'Markdown input'));
+            preview.setAttribute('aria-label', latex ? 'LaTeX preview' : (jira ? 'Jira wiki preview' : 'Markdown preview'));
+            profileSelect.disabled = latex || jira;
+            profileSelect.title = latex
+                ? 'Markdown parsing profiles do not apply to LaTeX documents'
+                : (jira ? 'Markdown parsing profiles do not apply to Jira wiki documents' : 'Choose Markdown parsing profile');
+            newsArticleBtn.disabled = jira;
+            newsArticleBtn.title = jira ? 'News article view is available for Markdown documents' : 'Render as news article';
         }
 
         function setLayout(layout) {
@@ -1822,9 +1929,12 @@
 
         function deriveFilename(markdownText) {
             const latex = isLatexDocument();
+            const jira = isJiraDocument();
             const titleMatch = latex
                 ? markdownText.match(/\\title\s*\{([^{}]+)\}/)
-                : markdownText.match(/^\s*#\s+(.+?)\s*#*\s*$/m);
+                : (jira
+                    ? markdownText.match(/^\s*h1\.\s+(.+?)\s*$/im)
+                    : markdownText.match(/^\s*#\s+(.+?)\s*#*\s*$/m));
             const title = titleMatch ? titleMatch[1]
                 .replace(/`([^`]+)`/g, '$1')
                 .replace(/[*_~]/g, '')
@@ -1836,7 +1946,8 @@
                 .toLowerCase()
                 .slice(0, 80)
                 .replace(/-+$/g, '');
-            return (slug || (latex ? 'article' : 'document')) + (latex ? '.tex' : '.md');
+            return (slug || (latex ? 'article' : (jira ? 'jira-wiki' : 'document'))) +
+                (latex ? '.tex' : (jira ? '.jira' : '.md'));
         }
 
         function updateFilenameFromTitle(markdownText) {
@@ -2101,6 +2212,278 @@
             diagnosticsBtn.setAttribute('aria-label', 'Review LaTeX diagnostics, ' + diagnostics.length + ' issues');
         }
 
+        function unescapeUnicodeEscapes(sourceText) {
+            return sourceText
+                .replace(/\\u([dD][89aAbB][0-9a-fA-F]{2})\\u([dD][c-fC-F][0-9a-fA-F]{2})/g, function(match, high, low) {
+                    const highCode = parseInt(high, 16);
+                    const lowCode = parseInt(low, 16);
+                    return String.fromCodePoint(0x10000 + ((highCode - 0xd800) * 0x400) + (lowCode - 0xdc00));
+                })
+                .replace(/\\u([0-9a-fA-F]{4})/g, function(match, code) {
+                    return String.fromCharCode(parseInt(code, 16));
+                })
+                .replace(/\\x([0-9a-fA-F]{2})/g, function(match, code) {
+                    return String.fromCharCode(parseInt(code, 16));
+                });
+        }
+
+        function renderNewsArticle(sourceText, profileOptions) {
+            const unescapedText = unescapeUnicodeEscapes(sourceText);
+            const processedMarkdown = preprocessMarkdown(unescapedText);
+            const htmlContent = marked.parse(processedMarkdown, profileOptions);
+            preview.innerHTML = DOMPurify.sanitize(htmlContent);
+
+            const article = document.createElement('article');
+            article.className = 'news-article';
+            while (preview.firstChild) article.appendChild(preview.firstChild);
+            preview.replaceChildren(article);
+            preview.classList.add('news-article-mode');
+            return unescapedText;
+        }
+
+        function renderJiraInline(text) {
+            let html = escapeHtml(text);
+
+            const inlineCode = [];
+            html = html.replace(/\{\{([\s\S]*?)\}\}/g, function(match, value) {
+                const index = inlineCode.push(value) - 1;
+                return '\u0000JIRA_CODE_' + index + '\u0000';
+            });
+
+            html = html.replace(/!(?:([^!|\n]+)\|)?([^!|\n]+)!(?:\|([^!]+)\!)?/g,
+                function(match, alt, source, attributes) {
+                    if (!/^https?:\/\//i.test(source) && !/^data:image\//i.test(source) &&
+                        !/^\/(?!\/)/.test(source) && !source.startsWith('./') && !source.startsWith('../')) {
+                        return match;
+                    }
+                    return '<img src="' + escapeHtml(source) + '" alt="' + escapeHtml(alt || '') + '"' +
+                        (attributes ? ' ' + escapeHtml(attributes).replace(/&quot;/g, '"') : '') + '>';
+                });
+            html = html.replace(/\[([^|\]\n]+)\|([^|\]\n]+)\]/g,
+                function(match, label, url) {
+                    if (!/^https?:\/\//i.test(url) && !/^mailto:/i.test(url) && !/^\/(?!\/)/.test(url) &&
+                        !/^#/.test(url)) return escapeHtml(label);
+                    return '<a href="' + escapeHtml(url) + '">' + escapeHtml(label) + '</a>';
+                });
+            html = html.replace(/\[([^\]\n]+)\]/g, function(match, value) {
+                if (/^~/.test(value)) return '<span class="jira-user">' + escapeHtml(value) + '</span>';
+                if (/^https?:\/\//i.test(value)) return '<a href="' + escapeHtml(value) + '">' + escapeHtml(value) + '</a>';
+                return escapeHtml(match);
+            });
+            html = html.replace(/\{color:([^}]+)\}([\s\S]*?)\{color\}/gi,
+                function(match, color, value) {
+                    return '<span class="jira-color" style="color:' + escapeHtml(color) + '">' +
+                        renderJiraInline(value) + '</span>';
+                });
+            html = html.replace(/\*([^*\n]+)\*/g, '<strong>$1</strong>');
+            html = html.replace(/\b_([^_\n]+)_\b/g, '<em>$1</em>');
+            html = html.replace(/(^|[^\p{L}\p{N}_-])-(\S(?:[^\n]*?\S)?)-(?=$|[^\p{L}\p{N}_-])/gu,
+                function(match, prefix, value) {
+                    return prefix + '<del>' + value + '</del>';
+                });
+            html = html.replace(/\+([^+\n]+)\+/g, '<u>$1</u>');
+            html = html.replace(/\^([^^\n]+)\^/g, '<sup>$1</sup>');
+            html = html.replace(/~([^~\n]+)~/g, '<sub>$1</sub>');
+            html = html.replace(/&lt;(https?:\/\/[^>]+)&gt;/g, '<a href="$1">$1</a>');
+            html = html.replace(/ {2}$/g, '<br>');
+            inlineCode.forEach(function(value, index) {
+                html = html.replace('\u0000JIRA_CODE_' + index + '\u0000',
+                    '<code class="jira-inline-code">' + escapeHtml(value) + '</code>');
+            });
+            return html;
+        }
+
+        function renderJiraTable(lines, startIndex) {
+            const tableLines = [];
+            let index = startIndex;
+            while (index < lines.length && /^\s*(?:\|\|.*\|\||\|.*\|)\s*$/.test(lines[index])) {
+                tableLines.push(lines[index]);
+                index++;
+            }
+            let headerCount = 0;
+            if (/^\s*\|\|/.test(tableLines[0] || '')) headerCount = 1;
+            let html = '<table>';
+            tableLines.forEach(function(line, rowIndex) {
+                const header = rowIndex < headerCount && /^\s*\|\|/.test(line);
+                const delimiter = header ? '||' : '|';
+                let body = line.trim();
+                if (body.startsWith(delimiter)) body = body.slice(delimiter.length);
+                if (body.endsWith(delimiter)) body = body.slice(0, -delimiter.length);
+                const cells = body.split(header ? /\|\|/ : /\|/).map(function(cell) {
+                    return cell.trim();
+                });
+                html += '<tr>';
+                cells.forEach(function(cell) {
+                    html += (header ? '<th>' : '<td>') + renderJiraInline(cell) +
+                        (header ? '</th>' : '</td>');
+                });
+                html += '</tr>';
+            });
+            html += '</table>';
+            return { html: html, nextIndex: index };
+        }
+
+        function renderJiraLists(lines, startIndex) {
+            const listItems = [];
+            let index = startIndex;
+            while (index < lines.length) {
+                const match = lines[index].match(/^(\s*)([*#]+)\s+(.+)$/);
+                if (!match) break;
+                listItems.push({
+                    ordered: match[2].includes('#'),
+                    depth: (match[1].length / 2) + match[2].length,
+                    text: match[3]
+                });
+                index++;
+            }
+            const roots = [];
+            listItems.forEach(function(item) {
+                let level = roots;
+                let depth = item.depth;
+                while (depth > 1) {
+                    const last = level[level.length - 1];
+                    if (!last || !Array.isArray(last.children)) {
+                        if (last) last.children = [];
+                        else break;
+                        level = last.children;
+                    } else {
+                        level = last.children;
+                    }
+                    depth--;
+                }
+                level.push({ ordered: item.ordered, text: item.text, children: [] });
+            });
+
+            function renderLevel(items) {
+                if (!items.length) return '';
+                const ordered = items[0].ordered;
+                let html = ordered ? '<ol>' : '<ul>';
+                items.forEach(function(item) {
+                    html += '<li>' + renderJiraInline(item.text);
+                    if (item.children.length) html += renderLevel(item.children);
+                    html += '</li>';
+                });
+                return html + (ordered ? '</ol>' : '</ul>');
+            }
+            return { html: renderLevel(roots), nextIndex: index };
+        }
+
+        function renderJiraWiki(sourceText) {
+            const lines = sourceText.replace(/\r\n?/g, '\n').split('\n');
+            let html = '';
+            let index = 0;
+            while (index < lines.length) {
+                const line = lines[index];
+                const heading = line.match(/^\s*h([1-6])\.\s*(.*?)\s*$/i);
+                if (heading) {
+                    const level = heading[1];
+                    html += '<h' + level + ' data-source-line="' + (index + 1) + '">' +
+                        renderJiraInline(heading[2]) + '</h' + level + '>';
+                    index++;
+                    continue;
+                }
+
+                const macroMatch = line.match(/^\s*\{(code|noformat|quote|panel|info|note|tip|warning)(?:\:([^}]*))?\}\s*$/i);
+                if (macroMatch) {
+                    const name = macroMatch[1].toLowerCase();
+                    const attributes = macroMatch[2] || '';
+                    const closePattern = new RegExp('^\\s*\\{' + name + '\\}\\s*$', 'i');
+                    const content = [];
+                    let endIndex = index + 1;
+                    while (endIndex < lines.length && !closePattern.test(lines[endIndex])) {
+                        content.push(lines[endIndex]);
+                        endIndex++;
+                    }
+                    if (endIndex >= lines.length) endIndex = index + 1;
+                    const titleMatch = attributes.match(/(?:^|[|;])(?:title)=([^|;]+)/i);
+                    if (name === 'code' || name === 'noformat') {
+                        const languageMatch = attributes.match(/^([a-z0-9+#-]+)/i);
+                        const language = name === 'code' && languageMatch ? languageMatch[1] : '';
+                        html += '<pre data-source-line="' + (index + 1) + '"><code' +
+                            (language ? ' class="language-' + escapeHtml(language) + '"' : '') + '>' +
+                            escapeHtml(content.join('\n')) + '</code></pre>';
+                    } else if (name === 'quote') {
+                        html += '<blockquote data-source-line="' + (index + 1) + '"><p>' +
+                            content.map(renderJiraInline).join('<br>') + '</p></blockquote>';
+                    } else {
+                        const panelName = ['panel', 'info', 'note', 'tip', 'warning'].includes(name) ? name : 'panel';
+                        const cssName = panelName === 'panel' ? 'info' : panelName;
+                        html += '<div class="jira-panel jira-panel-' + cssName + '" data-source-line="' + (index + 1) + '">' +
+                            (titleMatch ? '<span class="jira-panel-title">' + escapeHtml(titleMatch[1].trim()) + '</span>' : '') +
+                            '<div>' + content.map(renderJiraInline).join('<br>') + '</div></div>';
+                    }
+                    index = endIndex + 1;
+                    continue;
+                }
+
+                if (/^\s*(?:-{4,}|\*{4,})\s*$/.test(line)) {
+                    html += '<hr data-source-line="' + (index + 1) + '">';
+                    index++;
+                    continue;
+                }
+                if (/^\s*bq\.\s*(.+)$/.test(line)) {
+                    const quote = line.match(/^\s*bq\.\s*(.+)$/)[1];
+                    html += '<blockquote data-source-line="' + (index + 1) + '"><p>' +
+                        renderJiraInline(quote) + '</p></blockquote>';
+                    index++;
+                    continue;
+                }
+                if (/^\s*(?:\|\|.*\|\||\|.*\|)\s*$/.test(line)) {
+                    const table = renderJiraTable(lines, index);
+                    html += table.html.replace(/<table>/, '<table data-source-line="' + (index + 1) + '">');
+                    index = table.nextIndex;
+                    continue;
+                }
+                if (/^\s*(?:[*#]+)\s+/.test(line)) {
+                    const list = renderJiraLists(lines, index);
+                    html += list.html.replace(/<(ul|ol)>/, '<$1 data-source-line="' + (index + 1) + '">');
+                    index = list.nextIndex;
+                    continue;
+                }
+                if (/^\s*$/.test(line)) {
+                    index++;
+                    continue;
+                }
+
+                const paragraph = [];
+                const startLine = index + 1;
+                while (index < lines.length && !/^\s*$/.test(lines[index]) &&
+                    !/^\s*h[1-6]\./i.test(lines[index]) &&
+                    !/^\s*(?:[*#]+)\s+/.test(lines[index]) &&
+                    !/^\s*(?:\|\|.*\|\||\|.*\|)\s*$/.test(lines[index]) &&
+                    !/^\s*\{/.test(lines[index])) {
+                    paragraph.push(lines[index].replace(/\s*\\{2}\s*$/, '<br>').replace(/<br>$/, ''));
+                    index++;
+                }
+                if (paragraph.length) {
+                    html += '<p data-source-line="' + startLine + '">' +
+                        paragraph.map(renderJiraInline).join('<br>') + '</p>';
+                }
+            }
+            return html;
+        }
+
+        function updateJiraDiagnostics(text) {
+            diagnostics = [];
+            const lines = text.replace(/\r\n?/g, '\n').split('\n');
+            const openMacros = [];
+            lines.forEach(function(line, index) {
+                const opening = line.match(/^\s*\{(code|noformat|quote|panel|info|note|tip|warning)(?:\:[^}]*)?\}\s*$/i);
+                if (opening) openMacros.push({ name: opening[1].toLowerCase(), line: index + 1 });
+                const closing = line.match(/^\s*\{(code|noformat|quote|panel|info|note|tip|warning)\}\s*$/i);
+                if (closing) {
+                    const name = closing[1].toLowerCase();
+                    const position = openMacros.map(function(item) { return item.name; }).lastIndexOf(name);
+                    if (position >= 0) openMacros.splice(position, 1);
+                }
+            });
+            openMacros.forEach(function(macro) {
+                diagnostics.push({ line: macro.line, message: 'Jira macro {' + macro.name + '} is not closed.' });
+            });
+            diagnosticsBtn.querySelector('#diagnostics-count').textContent = diagnostics.length;
+            diagnosticsBtn.setAttribute('aria-label', 'Review Jira wiki diagnostics, ' + diagnostics.length + ' issues');
+        }
+
         // Render the active Markdown or LaTeX document.
         async function renderMarkdown() {
             const generation = ++renderGeneration;
@@ -2112,9 +2495,28 @@
             renderDocumentTabs();
             scheduleWorkspacePersistence();
             if (isLatexDocument(activeDocument)) {
+                newsArticleMode = false;
+                preview.classList.remove('news-article-mode');
+                newsArticleBtn.setAttribute('aria-pressed', 'false');
+                newsArticleBtn.classList.remove('active');
                 await renderLatex(markdownText);
                 if (generation !== renderGeneration) return;
                 updateCounts(markdownText);
+                buildTOC();
+                responseTime.textContent = '\u26A1 ' + (performance.now() - start).toFixed(2) + 'ms';
+                return;
+            }
+            if (isJiraDocument(activeDocument)) {
+                newsArticleMode = false;
+                preview.classList.remove('latex-mode', 'news-article-mode');
+                clearLatexAssets();
+                preview.innerHTML = DOMPurify.sanitize(renderJiraWiki(markdownText));
+                preview.querySelectorAll('pre code').forEach(function(block) {
+                    globalThis.hljs.highlightElement(block);
+                });
+                if (generation !== renderGeneration) return;
+                updateCounts(markdownText);
+                updateJiraDiagnostics(markdownText);
                 buildTOC();
                 responseTime.textContent = '\u26A1 ' + (performance.now() - start).toFixed(2) + 'ms';
                 return;
@@ -2124,10 +2526,17 @@
             const profileOptions = profileSelect.value === 'commonmark'
                 ? { gfm: false, breaks: false, pedantic: false }
                 : { gfm: true, breaks: false, pedantic: false };
-            const processedMarkdown = preprocessMarkdown(markdownText);
-            const htmlContent = marked.parse(processedMarkdown, profileOptions);
-            preview.innerHTML = DOMPurify.sanitize(htmlContent);
-            annotatePreviewSourceLines(processedMarkdown, profileOptions, markdownText);
+            let processedMarkdown;
+            if (newsArticleMode) {
+                const unescapedText = renderNewsArticle(markdownText, profileOptions);
+                processedMarkdown = preprocessMarkdown(unescapedText);
+            } else {
+                preview.classList.remove('news-article-mode');
+                processedMarkdown = preprocessMarkdown(markdownText);
+                const htmlContent = marked.parse(processedMarkdown, profileOptions);
+                preview.innerHTML = DOMPurify.sanitize(htmlContent);
+                annotatePreviewSourceLines(processedMarkdown, profileOptions, markdownText);
+            }
             renderPlantUML();
 
             // Syntax highlight
@@ -2610,9 +3019,12 @@
         function downloadActiveDocument() {
             let filename = filenameInput.value.trim();
             const latex = isLatexDocument();
-            if (!filename) filename = latex ? 'article.tex' : 'document.md';
-            if (!/\.[^.]+$/.test(filename)) filename += latex ? '.tex' : '.md';
-            const blob = new Blob([editor.getValue()], { type: latex ? 'application/x-tex' : 'text/markdown' });
+            const jira = isJiraDocument();
+            if (!filename) filename = latex ? 'article.tex' : (jira ? 'jira-wiki.jira' : 'document.md');
+            if (!/\.[^.]+$/.test(filename)) filename += latex ? '.tex' : (jira ? '.jira' : '.md');
+            const blob = new Blob([editor.getValue()], {
+                type: latex ? 'application/x-tex' : (jira ? 'text/plain' : 'text/markdown')
+            });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
             a.download = filename;
@@ -2753,7 +3165,7 @@
             } catch (error) {
                 console.warn('Unable to include dependency styles in export:', error);
             }
-            const title = getActiveDocument().name.replace(/\.(?:md|markdown|tex|latex)$/i, '');
+            const title = getActiveDocument().name.replace(/\.(?:md|markdown|jira|jwiki|wiki|tex|latex)$/i, '');
             const escapedTitle = title.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
             const googleFontsLink = document.getElementById('preview-google-fonts');
             const googleFontsHtml = googleFontsLink
@@ -2788,7 +3200,7 @@
             const blob = new Blob([html], { type: 'text/html' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = (filenameInput.value.replace(/\.(?:md|markdown|tex|latex)$/i, '') || 'document') + '.html';
+            a.download = (filenameInput.value.replace(/\.(?:md|markdown|jira|jwiki|wiki|tex|latex)$/i, '') || 'document') + '.html';
             document.body.appendChild(a);
             a.click();
             setTimeout(function() {
@@ -2857,6 +3269,17 @@
         }
         zenBtn.addEventListener('click', function() { setZenMode(true); });
         zenExitBtn.addEventListener('click', function() { setZenMode(false); });
+        newsArticleBtn.addEventListener('click', function() {
+            if (isLatexDocument(getActiveDocument())) {
+                showToast('News article view is available for Markdown documents');
+                return;
+            }
+            newsArticleMode = !newsArticleMode;
+            newsArticleBtn.setAttribute('aria-pressed', String(newsArticleMode));
+            newsArticleBtn.classList.toggle('active', newsArticleMode);
+            toolbarOverflow.open = false;
+            renderMarkdown();
+        });
 
         // --- Split pane resizer ---
         let isResizing = false;
